@@ -6,7 +6,7 @@ public sealed class OpenRouteServiceOptions
     public const string SectionName = "OpenRouteService";
 
     /// <summary>Base URL of the ORS directions API.</summary>
-    public string BaseUrl { get; set; } = "https://api.openrouteservice.org";
+    public string BaseUrl { get; set; } = "https://api.heigit.org/openrouteservice/";
 
     /// <summary>Routing profile, e.g. <c>driving-car</c>.</summary>
     public string Profile { get; set; } = "driving-car";

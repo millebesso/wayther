@@ -34,7 +34,7 @@ public sealed class OpenRouteServiceRoutingProvider(
                 .ToArray(),
             Instructions: true);
 
-        var path = $"/v2/directions/{_options.Profile}/geojson";
+        var path = $"v2/directions/{_options.Profile}/geojson";
         using var response = await http.PostAsJsonAsync(path, request, cancellationToken);
 
         // ORS answers an unroutable request (a point in water or off the road

@@ -56,8 +56,8 @@ public class OpenRouteServiceRoutingProviderTests
 
         Assert.Equal(HttpMethod.Post, handler.Request!.Method);
         Assert.Equal(
-            "/v2/directions/driving-car/geojson",
-            handler.Request.RequestUri!.AbsolutePath);
+            "https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson",
+            handler.Request.RequestUri!.AbsoluteUri);
 
         using var body = JsonDocument.Parse(handler.RequestBody!);
         var coordinates = body.RootElement.GetProperty("coordinates");
@@ -138,8 +138,8 @@ public class OpenRouteServiceRoutingProviderTests
 
     private static OpenRouteServiceRoutingProvider CreateProvider(HttpMessageHandler handler)
     {
-        var http = new HttpClient(handler) { BaseAddress = new Uri("https://ors.test") };
         var options = Options.Create(new OpenRouteServiceOptions { Profile = "driving-car" });
+        var http = new HttpClient(handler) { BaseAddress = new Uri(options.Value.BaseUrl) };
         return new OpenRouteServiceRoutingProvider(http, options);
     }
 
